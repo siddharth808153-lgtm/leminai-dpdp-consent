@@ -1,0 +1,5 @@
+[02-Dec-2026 13:00:31 Asia/Kolkata] PHP Parse error:  syntax error, unexpected token ":" in Command line code on line 1
+[02-Dec-2026 07:44:52 UTC] PHP Parse error:  syntax error, unexpected token "\", expecting variable or "$" in phar://C:/Users/siddh/.gemini/antigravity/scratch/leminai-wp-local/.bin/wp-cli.phar/vendor/wp-cli/eval-command/src/Eval_Command.php(43) : eval()'d code on line 1
+[02-Dec-2026 14:24:02 Asia/Kolkata] PHP Parse error:  syntax error, unexpected token "." in Command line code on line 1
+[04-Dec-2026 18:45:38 Asia/Kolkata] PHP Parse error:  syntax error, unexpected token "\" in Command line code on line 1
+[04-Dec-2026 18:45:47 Asia/Kolkata] PHP Parse error:  syntax error, unexpected token "/", expecting ")" in Command line code on line 1

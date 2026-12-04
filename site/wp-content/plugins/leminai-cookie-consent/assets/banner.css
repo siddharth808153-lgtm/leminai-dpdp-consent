@@ -1,0 +1,113 @@
+/* LeminAi Cookie Consent. Override any token in your theme CSS. */
+.lcc-banner, .lcc-modal {
+  --lcc-ink: #111;
+  --lcc-text: #2b2b2b;
+  --lcc-muted: #5f6368;
+  --lcc-bg: #fff;
+  --lcc-line: #e3e3e3;
+  --lcc-accent: #f7c600;
+  --lcc-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--lcc-text);
+  box-sizing: border-box;
+}
+.lcc-banner *, .lcc-modal * { box-sizing: border-box; }
+.lcc-banner[hidden], .lcc-modal[hidden] { display: none !important; }
+
+/* ---------- Bottom bar ---------- */
+.lcc-banner {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  z-index: 2147483000;
+  background: var(--lcc-bg);
+  border-top: 3px solid var(--lcc-accent);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, .12);
+  animation: lcc-up .3s ease-out;
+}
+.lcc-inner {
+  max-width: 1240px; margin: 0 auto; padding: 18px 24px;
+  display: flex; align-items: center; gap: 28px;
+}
+.lcc-text { flex: 1 1 auto; min-width: 0; }
+.lcc-title { margin: 0 0 4px; font-size: 17px; font-weight: 700; color: var(--lcc-ink); }
+.lcc-body, .lcc-hi { margin: 0; }
+.lcc-hi { margin-top: 4px; color: var(--lcc-muted); font-size: 14px; }
+.lcc-links { white-space: nowrap; }
+.lcc-banner a { color: var(--lcc-ink); font-weight: 600; text-decoration: underline; }
+
+/* Reject / Customise / Accept: identical size on purpose */
+.lcc-actions { flex: 0 0 auto; display: flex; gap: 10px; }
+.lcc-btn {
+  appearance: none; cursor: pointer;
+  width: 140px; min-height: 46px; padding: 10px 14px;
+  font: inherit; font-weight: 700; font-size: 15px; line-height: 1.2; text-align: center;
+  border-radius: 999px; border: 2px solid var(--lcc-ink);
+  transition: background .15s, color .15s, transform .05s;
+}
+.lcc-btn-solid { background: var(--lcc-ink); color: #fff; }
+.lcc-btn-solid:hover { background: #333; border-color: #333; }
+.lcc-btn-outline { background: #fff; color: var(--lcc-ink); }
+.lcc-btn-outline:hover { background: #f3f3f3; }
+.lcc-btn:active { transform: translateY(1px); }
+.lcc-banner :focus-visible, .lcc-modal :focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+
+/* ---------- Customise panel ---------- */
+.lcc-modal { position: fixed; inset: 0; z-index: 2147483001; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.lcc-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .55); }
+.lcc-dialog {
+  position: relative; width: 100%; max-width: 560px; max-height: calc(100vh - 32px); overflow: auto;
+  background: var(--lcc-bg); border-radius: var(--lcc-radius); padding: 22px 24px 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .35); outline: none;
+}
+.lcc-dhead { display: flex; align-items: center; justify-content: space-between; }
+.lcc-dhead h2 { margin: 0; font-size: 20px; color: var(--lcc-ink); }
+.lcc-x { background: none; border: 0; font-size: 30px; line-height: 1; cursor: pointer; color: var(--lcc-muted); padding: 4px 8px; }
+.lcc-intro { margin: 6px 0 14px; color: var(--lcc-muted); }
+.lcc-cat { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--lcc-line); }
+.lcc-cat-text label { font-weight: 700; color: var(--lcc-ink); display: block; }
+.lcc-cat-text p { margin: 2px 0 0; font-size: 14px; color: var(--lcc-muted); }
+.lcc-sw-wrap { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; padding-top: 2px; }
+.lcc-always { font-size: 12px; color: var(--lcc-muted); }
+
+.lcc-sw { position: relative; display: inline-block; width: 46px; height: 26px; }
+.lcc-sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 2; }
+.lcc-knob { position: absolute; inset: 0; background: #b8b8b8; border-radius: 999px; transition: background .2s; }
+.lcc-knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.lcc-sw input:checked + .lcc-knob { background: var(--lcc-ink); }
+.lcc-sw input:checked + .lcc-knob::after { transform: translateX(20px); }
+.lcc-sw input:disabled { cursor: not-allowed; }
+.lcc-sw input:disabled + .lcc-knob { opacity: .45; }
+.lcc-sw input:focus-visible + .lcc-knob { outline: 3px solid #1a73e8; outline-offset: 2px; }
+
+.lcc-dfoot { display: flex; gap: 10px; justify-content: flex-end; border-top: 1px solid var(--lcc-line); padding-top: 16px; }
+.lcc-dfoot .lcc-btn { width: 170px; }
+
+html.lcc-lock { overflow: hidden; }
+
+/* ---------- Footer / policy-page helpers ---------- */
+.lcc-open-link { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+.lcc-open-button { background: #111; color: #fff; border: 0; border-radius: 999px; padding: 12px 22px; font: inherit; font-weight: 700; cursor: pointer; }
+.lcc-open-button:hover { background: #333; }
+.lcc-table-wrap { overflow-x: auto; }
+.lcc-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.lcc-table th, .lcc-table td { text-align: left; padding: 10px 12px; border: 1px solid #e3e3e3; vertical-align: top; }
+.lcc-table th { background: #f6f6f6; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 860px) {
+  .lcc-inner { flex-direction: column; align-items: stretch; gap: 14px; padding: 16px; }
+  .lcc-actions { flex-direction: column; }
+  .lcc-actions .lcc-btn { width: 100%; }
+  .lcc-banner { max-height: 85vh; overflow-y: auto; }
+}
+@media (max-width: 480px) {
+  .lcc-dfoot { flex-direction: column; }
+  .lcc-dfoot .lcc-btn { width: 100%; }
+  .lcc-cat { flex-direction: column; gap: 8px; }
+}
+@keyframes lcc-up { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .lcc-banner { animation: none; }
+  .lcc-knob, .lcc-knob::after, .lcc-btn { transition: none; }
+}
