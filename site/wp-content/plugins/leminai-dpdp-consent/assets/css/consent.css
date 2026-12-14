@@ -5,42 +5,52 @@
 	display: none !important;
 }
 
-.leminai-cb-bar {
-	position: fixed;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	z-index: 2147483647;
-	width: 100%;
-	background: #ffffff;
-	border-top: 1px solid #e2e8f0;
-	border-radius: 0;
-	box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.1);
-	padding: 11px 24px;
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-	color: #0f172a;
-	box-sizing: border-box;
+#leminai-consent-banner {
+	position: fixed !important;
+	left: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	z-index: 2147483647 !important;
+	width: 100% !important;
+	height: auto !important;
+	margin: 0 !important;
+	background: #ffffff !important;
+	border: none !important;
+	border-top: 1px solid #e2e8f0 !important;
+	border-radius: 0 !important;
+	box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.1) !important;
+	padding: 11px 24px !important;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
+	color: #0f172a !important;
+	box-sizing: border-box !important;
 }
 
-.leminai-cb-inner {
-	width: 100%;
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 10px 24px;
+#leminai-consent-banner .leminai-cb-inner {
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	display: flex !important;
+	flex-wrap: wrap !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	gap: 10px 24px !important;
 }
 
-.leminai-cb-copy {
-	flex: 1 1 480px;
-	min-width: 240px;
+#leminai-consent-banner .leminai-cb-copy {
+	flex: 1 1 480px !important;
+	min-width: 240px !important;
+	margin: 0 !important;
+	padding: 0 !important;
 }
 
 #leminai-consent-banner .leminai-cb-title {
 	margin: 0 0 3px !important;
+	margin-block: 0 3px !important;
 	padding: 0 !important;
+	height: auto !important;
+	min-height: 0 !important;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
-	font-size: 15px !important;
+	font-size: 14.5px !important;
 	font-weight: 700 !important;
 	line-height: 1.25 !important;
 	letter-spacing: normal !important;
@@ -50,11 +60,14 @@
 
 #leminai-consent-banner .leminai-cb-text {
 	margin: 0 !important;
+	margin-block: 0 !important;
 	padding: 0 !important;
+	height: auto !important;
+	min-height: 0 !important;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
-	font-size: 13px !important;
+	font-size: 12.5px !important;
 	font-weight: 400 !important;
-	line-height: 1.45 !important;
+	line-height: 1.4 !important;
 	letter-spacing: normal !important;
 	color: #334155 !important;
 }
@@ -103,12 +116,14 @@
 	color: #64748b !important;
 }
 
-.leminai-cb-actions {
-	display: flex;
-	flex-wrap: nowrap;
-	align-items: center;
-	gap: 8px;
-	flex-shrink: 0;
+#leminai-consent-banner .leminai-cb-actions {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	gap: 8px !important;
+	flex-shrink: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
 }
 
 /* Equal prominence buttons: Reject all, Customise, Accept all */
@@ -140,31 +155,34 @@
 	min-height: 42px;
 }
 
-#leminai-consent-banner .leminai-cb-btn,
-#leminai-consent-modal .leminai-cb-btn {
+#leminai-consent-banner button.leminai-cb-btn[type="button"],
+#leminai-consent-modal button.leminai-cb-btn[type="button"] {
 	margin: 0 !important;
 	box-sizing: border-box !important;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
 	text-transform: none !important;
 	letter-spacing: normal !important;
+	box-shadow: none !important;
 }
 
-#leminai-consent-banner .leminai-cb-btn {
+#leminai-consent-banner button.leminai-cb-btn[type="button"] {
 	background: #1863dc !important;
 	border: 1.5px solid #1863dc !important;
 	color: #ffffff !important;
 	border-radius: 5px !important;
-	padding: 7px 14px !important;
+	padding: 0 14px !important;
 	font-size: 13px !important;
 	font-weight: 600 !important;
-	line-height: 1.2 !important;
+	line-height: 1 !important;
 	min-width: 104px !important;
 	min-height: 36px !important;
-	width: auto;
+	height: 36px !important;
+	max-height: 36px !important;
+	width: auto !important;
 	white-space: nowrap !important;
 }
 
-#leminai-consent-banner .leminai-cb-btn:hover {
+#leminai-consent-banner button.leminai-cb-btn[type="button"]:hover {
 	background: #1454bd !important;
 	border-color: #1454bd !important;
 }
@@ -175,7 +193,7 @@
 	border-color: #1d4ed8;
 }
 
-#leminai-consent-banner .leminai-cb-btn-secondary {
+#leminai-consent-banner button.leminai-cb-btn-secondary[type="button"] {
 	background: #ffffff !important;
 	color: #1863dc !important;
 	border-color: #1863dc !important;
@@ -186,7 +204,7 @@
 	color: #1e40af;
 }
 
-#leminai-consent-banner .leminai-cb-btn-secondary:hover {
+#leminai-consent-banner button.leminai-cb-btn-secondary[type="button"]:hover {
 	background: #eff6ff !important;
 	color: #1454bd !important;
 }
@@ -602,11 +620,13 @@ html.leminai-modal-open body {
 		grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
 		gap: 6px !important;
 	}
-	#leminai-consent-banner .leminai-cb-btn {
+	#leminai-consent-banner button.leminai-cb-btn[type="button"] {
 		min-width: 0 !important;
 		width: 100% !important;
 		min-height: 32px !important;
-		padding: 6px 4px !important;
+		height: 32px !important;
+		max-height: 32px !important;
+		padding: 0 4px !important;
 		font-size: 12px !important;
 	}
 }

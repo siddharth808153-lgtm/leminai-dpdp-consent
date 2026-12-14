@@ -335,19 +335,19 @@ fbq('track', 'PageView');
 <div id="leminai-consent-banner" class="leminai-cb-bar" role="dialog" aria-modal="false" aria-labelledby="leminai-cb-title" hidden>
 	<div class="leminai-cb-inner">
 		<div class="leminai-cb-copy">
-			<h2 id="leminai-cb-title" class="leminai-cb-title">We value your privacy</h2>
-			<p class="leminai-cb-text">
+			<div id="leminai-cb-title" class="leminai-cb-title" role="heading" aria-level="2">We value your privacy</div>
+			<div class="leminai-cb-text">
 				We use essential cookies and, with your permission, analytics &amp; ad cookies.
 				<a href="<?php echo esc_url( $cookie_url ); ?>" target="_blank" rel="noopener noreferrer">Cookie Policy</a> &middot;
 				<a href="<?php echo esc_url( $privacy_url ); ?>" target="_blank" rel="noopener noreferrer">Privacy Notice</a> &middot;
 				<button type="button" class="leminai-cb-readmore" data-leminai-action="toggle-read-more" aria-expanded="false" aria-controls="leminai-cb-more">Read more</button>
-			</p>
+			</div>
 			<div id="leminai-cb-more" class="leminai-cb-more" hidden>
-				<p class="leminai-cb-more-text">
+				<div class="leminai-cb-more-text">
 					LeminAi (Meta Tech Ventures Limited) uses essential cookies to run this site. With your permission, we'd also like to use analytics and advertising cookies (Google Analytics, Meta Pixel) to understand visits and show you relevant ads. You can change this any time via "Cookie Settings" in the footer.
-				</p>
+				</div>
 				<?php if ( $show_hindi ) : ?>
-				<p class="leminai-cb-hindi" lang="hi">हम कुकीज़ का उपयोग केवल आपकी अनुमति से करते हैं। सेटिंग कभी भी बदलें।</p>
+				<div class="leminai-cb-hindi" lang="hi">हम कुकीज़ का उपयोग केवल आपकी अनुमति से करते हैं। सेटिंग कभी भी बदलें।</div>
 				<?php endif; ?>
 			</div>
 		</div>
