@@ -182,6 +182,28 @@
 		if (toggleAnalytics) toggleAnalytics.addEventListener('change', syncModalLabels);
 		if (toggleMarketing) toggleMarketing.addEventListener('change', syncModalLabels);
 
+		if (modal) {
+			var cmBody = modal.querySelector('.leminai-cm-body');
+			modal.addEventListener('wheel', function (ev) {
+				ev.stopPropagation();
+				if (!cmBody || cmBody.scrollHeight <= cmBody.clientHeight) return;
+				var deltaY = ev.deltaY;
+				if (ev.deltaMode === 1) deltaY *= 16;
+				else if (ev.deltaMode === 2) deltaY *= cmBody.clientHeight;
+				var insideBody = cmBody.contains(ev.target);
+				if (!insideBody || ev.defaultPrevented) {
+					cmBody.scrollTop += deltaY;
+					ev.preventDefault();
+				}
+			}, { passive: false });
+
+			if (cmBody) {
+				cmBody.addEventListener('touchmove', function (ev) {
+					ev.stopPropagation();
+				}, { passive: true });
+			}
+		}
+
 		// Data Rights form conditional fields + Contact marketing channel sync
 		var dprType = document.getElementById('lmn-dpr-type');
 		var nomineeWrap = document.getElementById('lmn-dpr-nominee-wrap');
@@ -230,6 +252,14 @@
 				openCustomise();
 			} else if (act === 'close-customise') {
 				closeCustomise();
+			} else if (act === 'toggle-read-more') {
+				var moreBox = document.getElementById('leminai-cb-more');
+				if (moreBox) {
+					var isOpen = !moreBox.hidden;
+					moreBox.hidden = isOpen;
+					actionEl.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+					actionEl.textContent = isOpen ? 'Read more' : 'Read less';
+				}
 			} else if (act === 'save-choices') {
 				applyConsent(
 					toggleAnalytics ? toggleAnalytics.checked : false,

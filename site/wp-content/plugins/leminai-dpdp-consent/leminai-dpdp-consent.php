@@ -337,13 +337,19 @@ fbq('track', 'PageView');
 		<div class="leminai-cb-copy">
 			<h2 id="leminai-cb-title" class="leminai-cb-title">We value your privacy</h2>
 			<p class="leminai-cb-text">
-				LeminAi (Meta Tech Ventures Limited) uses essential cookies to run this site. With your permission, we'd also like to use analytics and advertising cookies (Google Analytics, Meta Pixel) to understand visits and show you relevant ads. You can change this any time via "Cookie Settings" in the footer.
+				We use essential cookies and, with your permission, analytics &amp; ad cookies.
 				<a href="<?php echo esc_url( $cookie_url ); ?>" target="_blank" rel="noopener noreferrer">Cookie Policy</a> &middot;
-				<a href="<?php echo esc_url( $privacy_url ); ?>" target="_blank" rel="noopener noreferrer">Privacy Notice</a>
+				<a href="<?php echo esc_url( $privacy_url ); ?>" target="_blank" rel="noopener noreferrer">Privacy Notice</a> &middot;
+				<button type="button" class="leminai-cb-readmore" data-leminai-action="toggle-read-more" aria-expanded="false" aria-controls="leminai-cb-more">Read more</button>
 			</p>
-			<?php if ( $show_hindi ) : ?>
-			<p class="leminai-cb-hindi" lang="hi">हम कुकीज़ का उपयोग केवल आपकी अनुमति से करते हैं। सेटिंग कभी भी बदलें।</p>
-			<?php endif; ?>
+			<div id="leminai-cb-more" class="leminai-cb-more" hidden>
+				<p class="leminai-cb-more-text">
+					LeminAi (Meta Tech Ventures Limited) uses essential cookies to run this site. With your permission, we'd also like to use analytics and advertising cookies (Google Analytics, Meta Pixel) to understand visits and show you relevant ads. You can change this any time via "Cookie Settings" in the footer.
+				</p>
+				<?php if ( $show_hindi ) : ?>
+				<p class="leminai-cb-hindi" lang="hi">हम कुकीज़ का उपयोग केवल आपकी अनुमति से करते हैं। सेटिंग कभी भी बदलें।</p>
+				<?php endif; ?>
+			</div>
 		</div>
 		<div class="leminai-cb-actions">
 			<button type="button" class="leminai-cb-btn leminai-cb-btn-secondary leminai-cb-btn-equal" data-leminai-action="open-customise">Customise</button>
@@ -353,7 +359,7 @@ fbq('track', 'PageView');
 	</div>
 </div>
 
-<div id="leminai-consent-modal" class="leminai-cm-backdrop" role="dialog" aria-modal="true" aria-labelledby="leminai-cm-title" hidden>
+<div id="leminai-consent-modal" class="leminai-cm-backdrop" role="dialog" aria-modal="true" aria-labelledby="leminai-cm-title" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch hidden>
 	<div class="leminai-cm-dialog">
 		<div class="leminai-cm-header">
 			<div>
@@ -363,7 +369,7 @@ fbq('track', 'PageView');
 			<button type="button" class="leminai-cm-close" aria-label="Close cookie settings" data-leminai-action="close-customise">&times;</button>
 		</div>
 
-		<div class="leminai-cm-body">
+		<div class="leminai-cm-body" data-lenis-prevent data-lenis-prevent-wheel data-lenis-prevent-touch>
 			<div class="leminai-cm-category leminai-cm-category-locked">
 				<div class="leminai-cm-cat-head">
 					<div>
