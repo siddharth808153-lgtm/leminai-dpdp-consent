@@ -119,10 +119,10 @@
 
 	function syncModalLabels() {
 		if (toggleAnalytics && statusAnalytics) {
-			statusAnalytics.textContent = toggleAnalytics.checked ? 'On' : 'Off by default';
+			statusAnalytics.textContent = toggleAnalytics.checked ? 'On' : 'Off';
 		}
 		if (toggleMarketing && statusMarketing) {
-			statusMarketing.textContent = toggleMarketing.checked ? 'On' : 'Off by default';
+			statusMarketing.textContent = toggleMarketing.checked ? 'On' : 'Off';
 		}
 	}
 
@@ -140,29 +140,24 @@
 		updateGoogleConsentMode(payload.analytics, payload.marketing);
 		activateBlockedScripts(payload.analytics, payload.marketing);
 		if (banner) banner.hidden = true;
-		if (modal) modal.hidden = true;
+		closeCustomise();
 		sendConsentLog(payload, actionName);
 	}
 
-	function openCustomise(targetDropdownId) {
+	function openCustomise() {
 		var current = readStoredConsent();
-		if (toggleAnalytics) toggleAnalytics.checked = !!(current && current.analytics);
-		if (toggleMarketing) toggleMarketing.checked = !!(current && current.marketing);
+		if (toggleAnalytics) toggleAnalytics.checked = current ? !!current.analytics : true;
+		if (toggleMarketing) toggleMarketing.checked = current ? !!current.marketing : true;
 		syncModalLabels();
 		if (modal) {
 			modal.hidden = false;
-			if (targetDropdownId) {
-				var targetEl = document.getElementById(targetDropdownId);
-				if (targetEl) {
-					targetEl.open = true;
-					targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-				}
-			}
+			document.documentElement.classList.add('leminai-modal-open');
 		}
 	}
 
 	function closeCustomise() {
 		if (modal) modal.hidden = true;
+		document.documentElement.classList.remove('leminai-modal-open');
 	}
 
 	function initDom() {
@@ -221,13 +216,6 @@
 	document.addEventListener('click', function (ev) {
 		if (modal && !modal.hidden && ev.target === modal) {
 			closeCustomise();
-			return;
-		}
-
-		var ddTrigger = ev.target.closest('[data-leminai-open-dropdown]');
-		if (ddTrigger) {
-			ev.preventDefault();
-			openCustomise(ddTrigger.getAttribute('data-leminai-open-dropdown'));
 			return;
 		}
 

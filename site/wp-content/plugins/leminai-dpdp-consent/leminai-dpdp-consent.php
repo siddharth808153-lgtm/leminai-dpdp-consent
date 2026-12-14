@@ -246,7 +246,7 @@ fbq('track', 'PageView');
 	}
 
 	/**
-	 * Cookie inventory grouped by consent category for popup dropdowns and policy view.
+	 * Cookie inventory grouped by consent category for modal category dropdowns.
 	 */
 	private static function get_cookie_inventory() {
 		return array(
@@ -254,29 +254,25 @@ fbq('track', 'PageView');
 				array(
 					'name'     => 'wordpress_test_cookie, wp-settings-*',
 					'provider' => 'leminai.com',
-					'category' => 'Essential',
 					'purpose'  => 'WordPress session',
 					'expiry'   => 'Session / 1 year',
 				),
 				array(
 					'name'     => 'woocommerce_cart_hash, wp_woocommerce_session_*',
 					'provider' => 'leminai.com',
-					'category' => 'Essential',
 					'purpose'  => 'Shopping cart',
 					'expiry'   => 'Session / 2 days',
 				),
 				array(
 					'name'     => 'leminai-consent',
 					'provider' => 'leminai.com',
-					'category' => 'Essential',
 					'purpose'  => 'Stores your cookie choice',
 					'expiry'   => '12 months',
 				),
 				array(
 					'name'     => 'Calendly cookies',
 					'provider' => 'Calendly',
-					'category' => 'Essential (only on /meeting/)',
-					'purpose'  => 'Demo booking',
+					'purpose'  => 'Demo booking (only on /meeting/)',
 					'expiry'   => 'Session',
 				),
 			),
@@ -284,7 +280,6 @@ fbq('track', 'PageView');
 				array(
 					'name'     => '_ga, ga*',
 					'provider' => 'Google',
-					'category' => 'Analytics',
 					'purpose'  => 'Visitor statistics',
 					'expiry'   => '13 months',
 				),
@@ -293,7 +288,6 @@ fbq('track', 'PageView');
 				array(
 					'name'     => '_fbp, fr',
 					'provider' => 'Meta',
-					'category' => 'Marketing',
 					'purpose'  => 'Ad delivery and measurement',
 					'expiry'   => '3 months',
 				),
@@ -302,9 +296,9 @@ fbq('track', 'PageView');
 	}
 
 	/**
-	 * Render a compact cookie table inside a popup dropdown.
+	 * Render a compact cookie table inside a category dropdown.
 	 */
-	private static function render_cookie_table( $rows, $show_category = false ) {
+	private static function render_cookie_table( $rows ) {
 		?>
 		<div class="leminai-cm-table-wrap">
 			<table class="leminai-cm-table">
@@ -312,7 +306,6 @@ fbq('track', 'PageView');
 					<tr>
 						<th>Cookie</th>
 						<th>Provider</th>
-						<?php if ( $show_category ) : ?><th>Category</th><?php endif; ?>
 						<th>Purpose</th>
 						<th>Expiry</th>
 					</tr>
@@ -322,7 +315,6 @@ fbq('track', 'PageView');
 					<tr>
 						<td><code><?php echo esc_html( $row['name'] ); ?></code></td>
 						<td><?php echo esc_html( $row['provider'] ); ?></td>
-						<?php if ( $show_category ) : ?><td><?php echo esc_html( $row['category'] ); ?></td><?php endif; ?>
 						<td><?php echo esc_html( $row['purpose'] ); ?></td>
 						<td><?php echo esc_html( $row['expiry'] ); ?></td>
 					</tr>
@@ -334,40 +326,11 @@ fbq('track', 'PageView');
 	}
 
 	public static function render_banner_and_modal() {
-		$settings       = self::get_settings();
-		$cookie_url     = home_url( '/cookie-policy/' );
-		$privacy_url    = home_url( '/privacy-policy/' );
-		$show_hindi     = ! empty( $settings['enable_hindi_line'] );
-		$inventory      = self::get_cookie_inventory();
-		$all_cookies    = array_merge( $inventory['essential'], $inventory['analytics'], $inventory['marketing'] );
-		$retention_rows = array(
-			array( 'Enquiry / contact form entries (not converted)', 'WordPress forms, CRM', '12 months', 'Last contact', 'Delete', 'Policy' ),
-			array( 'Demo bookings (not converted)', 'Calendly, CRM', '12 months', 'Meeting date', 'Delete', 'Policy' ),
-			array( 'Marketing consent + opt-in record', 'CRM, consent log', 'Until withdrawn; re-confirm after 24 months of no engagement', 'Consent date', 'Delete contact; keep consent proof 3 years', 'Proof of consent, DPDP s.6(10)' ),
-			array( 'Opt-out / STOP list', 'Suppression list', 'As long as we message anyone', 'Opt-out date', 'Keep number only (hashed) to block future sends', 'Needed to honour opt-out' ),
-			array( 'Cookie consent log', 'Consent plugin', '3 years', 'Choice date', 'Auto-purge', 'Proof of consent' ),
-			array( 'Analytics data', 'Google Analytics 4', '14 months', 'Event date', 'Auto-expire', 'Policy' ),
-			array( 'Shop orders and GST invoices', 'WooCommerce, accounting', '8 years', 'End of financial year', 'Anonymise customer fields', 'Companies Act, GST' ),
-			array( 'Partner applications (rejected)', 'Forms, email', '6 months', 'Decision date', 'Delete', 'Policy' ),
-			array( 'Partner records (active)', 'CRM, accounting', 'Agreement term + 8 years', 'Termination', 'Delete non-financial data at term + 1 year', 'Tax, contract' ),
-			array( 'Platform account and business KYC', 'app., rbm., webpush. databases', 'Account life + 1 year', 'Account closure', 'Delete; invoices kept 8 years', 'Contract, Meta/Google KYC' ),
-			array( 'Inactive platform accounts', 'Same', '3 years of no login', 'Last login', '48-hour warning email, then delete', 'Policy (mirrors Rule 8 Third Schedule)' ),
-			array( 'Client end-user message content (processor)', 'Messaging platforms', '90 days, or as client contract says', 'Send date', 'Delete', 'Client instruction' ),
-			array( 'Delivery reports, traffic data, system and access logs', 'Platforms, servers', '1 year', 'Processing date', 'Delete (unless an incident is open)', 'DPDP Rule 8(3)' ),
-			array( 'Data-rights and grievance log', 'Restricted sheet', '3 years', 'Closure', 'Delete', 'Proof of compliance' ),
-			array( 'Backups', 'Cloud backups', '35 days rolling', 'Backup date', 'Overwrite', 'Policy' ),
-			array( 'Email inboxes (admin@, sales@)', 'Google Workspace / Zoho', '3 years', 'Message date', 'Auto-delete via retention rule', 'Policy' ),
-		);
-		$timeline_rows = array(
-			array( '1. Receive', 'Log request with ID LMN-DPR-###', 'Grievance Officer', 'Same day' ),
-			array( '2. Acknowledge', 'Auto-reply with ID & OTP verification', 'System / GO', '48 hours' ),
-			array( '3. Verify', 'Match OTP or registered email/phone', 'GO', '7 days' ),
-			array( '4. Triage', 'Forward processor requests to client if applicable', 'GO', '3 working days' ),
-			array( '5. Locate', 'Search forms, CRM, Calendly, WooCommerce, platforms', 'Tech lead', '10 days' ),
-			array( '6. Act', 'Access, correct, erase, withdraw, or nominate', 'Tech lead + GO', '20 days' ),
-			array( '7. Respond', 'Written reply with action & Board escalation route', 'GO', '30 days (max 90)' ),
-			array( '8. Close & record', 'Mark closed; retain log entry 3 years', 'GO', 'On reply' ),
-		);
+		$settings    = self::get_settings();
+		$cookie_url  = 'https://leminai.com/en-cookies-policy/';
+		$privacy_url = 'https://leminai.com/en-privacy-policy/';
+		$show_hindi  = ! empty( $settings['enable_hindi_line'] );
+		$inventory   = self::get_cookie_inventory();
 		?>
 <div id="leminai-consent-banner" class="leminai-cb-bar" role="dialog" aria-modal="false" aria-labelledby="leminai-cb-title" hidden>
 	<div class="leminai-cb-inner">
@@ -375,8 +338,8 @@ fbq('track', 'PageView');
 			<h2 id="leminai-cb-title" class="leminai-cb-title">We value your privacy</h2>
 			<p class="leminai-cb-text">
 				LeminAi (Meta Tech Ventures Limited) uses essential cookies to run this site. With your permission, we'd also like to use analytics and advertising cookies (Google Analytics, Meta Pixel) to understand visits and show you relevant ads. You can change this any time via "Cookie Settings" in the footer.
-				<a href="<?php echo esc_url( $cookie_url ); ?>" data-leminai-open-dropdown="leminai-dd-cookie-policy">Cookie Policy</a> &middot;
-				<a href="<?php echo esc_url( $privacy_url ); ?>" data-leminai-open-dropdown="leminai-dd-privacy-notice">Privacy Notice</a>
+				<a href="<?php echo esc_url( $cookie_url ); ?>" target="_blank" rel="noopener noreferrer">Cookie Policy</a> &middot;
+				<a href="<?php echo esc_url( $privacy_url ); ?>" target="_blank" rel="noopener noreferrer">Privacy Notice</a>
 			</p>
 			<?php if ( $show_hindi ) : ?>
 			<p class="leminai-cb-hindi" lang="hi">हम कुकीज़ का उपयोग केवल आपकी अनुमति से करते हैं। सेटिंग कभी भी बदलें।</p>
@@ -425,10 +388,10 @@ fbq('track', 'PageView');
 				<div class="leminai-cm-cat-head">
 					<div>
 						<strong>Analytics</strong>
-						<span class="leminai-cm-status" id="leminai-status-analytics">Off by default</span>
+						<span class="leminai-cm-status" id="leminai-status-analytics">On</span>
 					</div>
 					<label class="leminai-switch" for="leminai-toggle-analytics">
-						<input type="checkbox" id="leminai-toggle-analytics" />
+						<input type="checkbox" id="leminai-toggle-analytics" checked />
 						<span class="leminai-slider"></span>
 					</label>
 				</div>
@@ -445,10 +408,10 @@ fbq('track', 'PageView');
 				<div class="leminai-cm-cat-head">
 					<div>
 						<strong>Marketing</strong>
-						<span class="leminai-cm-status" id="leminai-status-marketing">Off by default</span>
+						<span class="leminai-cm-status" id="leminai-status-marketing">On</span>
 					</div>
 					<label class="leminai-switch" for="leminai-toggle-marketing">
-						<input type="checkbox" id="leminai-toggle-marketing" />
+						<input type="checkbox" id="leminai-toggle-marketing" checked />
 						<span class="leminai-slider"></span>
 					</label>
 				</div>
@@ -457,88 +420,6 @@ fbq('track', 'PageView');
 					<summary>Show cookies (<?php echo count( $inventory['marketing'] ); ?>)</summary>
 					<div class="leminai-cm-details-body">
 						<?php self::render_cookie_table( $inventory['marketing'] ); ?>
-					</div>
-				</details>
-			</div>
-
-			<div class="leminai-cm-extra-section">
-				<p class="leminai-cm-section-label">Policies, Retention &amp; Data Rights</p>
-
-				<details class="leminai-cm-dropdown" id="leminai-dd-cookie-policy">
-					<summary>Cookie Policy &amp; Consent Rules</summary>
-					<div class="leminai-cm-dropdown-body">
-						<p>Non-essential scripts (Google Analytics and Meta Pixel) stay blocked until you opt in. Google Consent Mode v2 starts with <code>analytics_storage</code>, <code>ad_storage</code>, <code>ad_user_data</code>, and <code>ad_personalization</code> set to <code>denied</code>. We re-ask every <strong><?php echo (int) $settings['reask_days']; ?> days</strong> (12 months) or whenever this cookie list changes, and keep consent logs for 3 years.</p>
-						<?php self::render_cookie_table( $all_cookies, true ); ?>
-					</div>
-				</details>
-
-				<details class="leminai-cm-dropdown" id="leminai-dd-privacy-notice">
-					<summary>Privacy Notice &amp; Data Retention Schedule</summary>
-					<div class="leminai-cm-dropdown-body">
-						<p><strong>Meta Tech Ventures Limited (LeminAi)</strong> processes personal data in accordance with the <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong> and <strong>DPDP Rules, 2025</strong> (Policy version <code><?php echo esc_html( $settings['policy_version'] ); ?></code>).</p>
-						<div class="leminai-cm-table-wrap">
-							<table class="leminai-cm-table">
-								<thead>
-									<tr>
-										<th>Data set</th>
-										<th>System</th>
-										<th>Keep for</th>
-										<th>Starts from</th>
-										<th>Then</th>
-										<th>Basis</th>
-									</tr>
-								</thead>
-								<tbody>
-									<?php foreach ( $retention_rows as $r ) : ?>
-									<tr>
-										<td><?php echo esc_html( $r[0] ); ?></td>
-										<td><?php echo esc_html( $r[1] ); ?></td>
-										<td><?php echo esc_html( $r[2] ); ?></td>
-										<td><?php echo esc_html( $r[3] ); ?></td>
-										<td><?php echo esc_html( $r[4] ); ?></td>
-										<td><?php echo esc_html( $r[5] ); ?></td>
-									</tr>
-									<?php endforeach; ?>
-								</tbody>
-							</table>
-						</div>
-					</div>
-				</details>
-
-				<details class="leminai-cm-dropdown" id="leminai-dd-grievance">
-					<summary>Your Data Rights &amp; Grievance Officer</summary>
-					<div class="leminai-cm-dropdown-body">
-						<div class="leminai-cm-go-box">
-							<strong>Grievance Officer — Data Protection:</strong>
-							<?php echo esc_html( $settings['go_name'] ); ?>, <?php echo esc_html( $settings['go_designation'] ); ?><br>
-							Meta Tech Ventures Limited (LeminAi), D63/6B-61, Shivaji Nagar Colony, Mahmoorganj, Varanasi, Uttar Pradesh 221010<br>
-							Email: <a href="mailto:<?php echo esc_attr( $settings['go_email'] ); ?>"><?php echo esc_html( $settings['go_email'] ); ?></a> &middot;
-							Phone: <?php echo esc_html( $settings['go_phone'] ); ?> (Mon–Fri, 10:00–18:00 IST)<br>
-							<strong>Commitment:</strong> Acknowledgement within 48 hours; resolution within 30 days (never later than 90 days). Unresolved complaints may be escalated to the Data Protection Board of India at <?php echo esc_html( $settings['dpb_portal_url'] ); ?>.
-						</div>
-
-						<div class="leminai-cm-table-wrap">
-							<table class="leminai-cm-table">
-								<thead>
-									<tr>
-										<th>Step</th>
-										<th>Action</th>
-										<th>Owner</th>
-										<th>Deadline</th>
-									</tr>
-								</thead>
-								<tbody>
-									<?php foreach ( $timeline_rows as $t ) : ?>
-									<tr>
-										<td><?php echo esc_html( $t[0] ); ?></td>
-										<td><?php echo esc_html( $t[1] ); ?></td>
-										<td><?php echo esc_html( $t[2] ); ?></td>
-										<td><?php echo esc_html( $t[3] ); ?></td>
-									</tr>
-									<?php endforeach; ?>
-								</tbody>
-							</table>
-						</div>
 					</div>
 				</details>
 			</div>
