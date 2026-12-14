@@ -36,62 +36,71 @@
 	min-width: 240px;
 }
 
-.leminai-cb-title {
-	margin: 0 0 3px;
-	font-size: 14.5px;
-	font-weight: 700;
-	line-height: 1.25;
-	color: #0f172a;
+#leminai-consent-banner .leminai-cb-title {
+	margin: 0 0 3px !important;
+	padding: 0 !important;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
+	font-size: 15px !important;
+	font-weight: 700 !important;
+	line-height: 1.25 !important;
+	letter-spacing: normal !important;
+	text-transform: none !important;
+	color: #0f172a !important;
 }
 
-.leminai-cb-text {
-	margin: 0;
-	font-size: 12.5px;
-	line-height: 1.4;
-	color: #334155;
+#leminai-consent-banner .leminai-cb-text {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	line-height: 1.45 !important;
+	letter-spacing: normal !important;
+	color: #334155 !important;
 }
 
-.leminai-cb-text a,
-.leminai-cb-readmore {
-	color: #1863dc;
-	font-weight: 600;
-	text-decoration: underline;
+#leminai-consent-banner .leminai-cb-text a,
+#leminai-consent-banner .leminai-cb-readmore {
+	color: #1863dc !important;
+	font-size: inherit !important;
+	font-weight: 600 !important;
+	text-decoration: underline !important;
 }
 
-.leminai-cb-readmore {
-	appearance: none;
-	background: transparent;
-	border: none;
-	padding: 0;
-	margin: 0;
-	font: inherit;
-	line-height: inherit;
-	text-transform: none;
-	letter-spacing: normal;
-	cursor: pointer;
-	display: inline;
+#leminai-consent-banner .leminai-cb-readmore {
+	appearance: none !important;
+	background: transparent !important;
+	border: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	font-family: inherit !important;
+	line-height: inherit !important;
+	text-transform: none !important;
+	letter-spacing: normal !important;
+	cursor: pointer !important;
+	display: inline !important;
 }
 
-.leminai-cb-readmore:hover {
-	color: #1454bd;
+#leminai-consent-banner .leminai-cb-readmore:hover {
+	color: #1454bd !important;
 }
 
-.leminai-cb-more {
-	margin-top: 6px;
+#leminai-consent-banner .leminai-cb-more {
+	margin-top: 6px !important;
 }
 
-.leminai-cb-more-text {
-	margin: 0 0 4px;
-	font-size: 12px;
-	line-height: 1.42;
-	color: #475569;
+#leminai-consent-banner .leminai-cb-more-text {
+	margin: 0 0 4px !important;
+	font-size: 12.5px !important;
+	line-height: 1.45 !important;
+	color: #475569 !important;
 }
 
-.leminai-cb-hindi {
-	margin: 0;
-	font-size: 11.5px;
-	line-height: 1.35;
-	color: #64748b;
+#leminai-consent-banner .leminai-cb-hindi {
+	margin: 0 !important;
+	font-size: 12px !important;
+	line-height: 1.35 !important;
+	color: #64748b !important;
 }
 
 .leminai-cb-actions {
@@ -131,30 +140,33 @@
 	min-height: 42px;
 }
 
-.leminai-cb-bar .leminai-cb-btn,
-.leminai-cm-dialog .leminai-cb-btn {
-	margin: 0;
-	box-sizing: border-box;
-	text-transform: none;
-	letter-spacing: normal;
+#leminai-consent-banner .leminai-cb-btn,
+#leminai-consent-modal .leminai-cb-btn {
+	margin: 0 !important;
+	box-sizing: border-box !important;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
+	text-transform: none !important;
+	letter-spacing: normal !important;
 }
 
-.leminai-cb-bar .leminai-cb-btn {
-	background: #1863dc;
-	border-color: #1863dc;
-	border-radius: 5px;
-	padding: 7px 14px;
-	font-size: 13px;
-	font-weight: 600;
-	min-width: 104px;
-	min-height: 36px;
+#leminai-consent-banner .leminai-cb-btn {
+	background: #1863dc !important;
+	border: 1.5px solid #1863dc !important;
+	color: #ffffff !important;
+	border-radius: 5px !important;
+	padding: 7px 14px !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	line-height: 1.2 !important;
+	min-width: 104px !important;
+	min-height: 36px !important;
 	width: auto;
-	white-space: nowrap;
+	white-space: nowrap !important;
 }
 
-.leminai-cb-bar .leminai-cb-btn:hover {
-	background: #1454bd;
-	border-color: #1454bd;
+#leminai-consent-banner .leminai-cb-btn:hover {
+	background: #1454bd !important;
+	border-color: #1454bd !important;
 }
 
 .leminai-cb-btn-secondary {
@@ -163,10 +175,10 @@
 	border-color: #1d4ed8;
 }
 
-.leminai-cb-bar .leminai-cb-btn-secondary {
-	background: #ffffff;
-	color: #1863dc;
-	border-color: #1863dc;
+#leminai-consent-banner .leminai-cb-btn-secondary {
+	background: #ffffff !important;
+	color: #1863dc !important;
+	border-color: #1863dc !important;
 }
 
 .leminai-cb-btn-secondary:hover {
@@ -174,9 +186,9 @@
 	color: #1e40af;
 }
 
-.leminai-cb-bar .leminai-cb-btn-secondary:hover {
-	background: #eff6ff;
-	color: #1454bd;
+#leminai-consent-banner .leminai-cb-btn-secondary:hover {
+	background: #eff6ff !important;
+	color: #1454bd !important;
 }
 
 /* Modal */
@@ -221,17 +233,23 @@ html.leminai-modal-open body {
 	border-bottom: 1px solid #e2e8f0;
 }
 
-.leminai-cm-title {
-	margin: 0 0 4px;
-	font-size: 19px;
-	font-weight: 700;
-	color: #0f172a;
+#leminai-consent-modal .leminai-cm-title {
+	margin: 0 0 4px !important;
+	padding: 0 !important;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
+	font-size: 18px !important;
+	font-weight: 700 !important;
+	line-height: 1.25 !important;
+	letter-spacing: normal !important;
+	text-transform: none !important;
+	color: #0f172a !important;
 }
 
-.leminai-cm-subtitle {
-	margin: 0;
-	font-size: 13.5px;
-	color: #475569;
+#leminai-consent-modal .leminai-cm-subtitle {
+	margin: 0 !important;
+	font-size: 13px !important;
+	line-height: 1.45 !important;
+	color: #475569 !important;
 }
 
 .leminai-cm-close {
@@ -552,44 +570,44 @@ html.leminai-modal-open body {
 }
 
 @media (max-width: 720px) {
-	.leminai-cb-bar {
-		padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px));
+	#leminai-consent-banner {
+		padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px)) !important;
 	}
-	.leminai-cb-inner {
-		gap: 8px;
+	#leminai-consent-banner .leminai-cb-inner {
+		gap: 8px !important;
 	}
-	.leminai-cb-copy {
-		flex: 1 1 100%;
-		min-width: 0;
+	#leminai-consent-banner .leminai-cb-copy {
+		flex: 1 1 100% !important;
+		min-width: 0 !important;
 	}
-	.leminai-cb-title {
-		font-size: 13.5px;
-		margin-bottom: 2px;
+	#leminai-consent-banner .leminai-cb-title {
+		font-size: 14px !important;
+		margin-bottom: 2px !important;
 	}
-	.leminai-cb-text {
-		font-size: 11.5px;
-		line-height: 1.35;
+	#leminai-consent-banner .leminai-cb-text {
+		font-size: 12px !important;
+		line-height: 1.38 !important;
 	}
-	.leminai-cb-more-text {
-		font-size: 11px;
-		line-height: 1.35;
+	#leminai-consent-banner .leminai-cb-more-text {
+		font-size: 11.5px !important;
+		line-height: 1.38 !important;
 	}
-	.leminai-cb-hindi {
-		font-size: 11px;
-		line-height: 1.3;
+	#leminai-consent-banner .leminai-cb-hindi {
+		font-size: 11px !important;
+		line-height: 1.3 !important;
 	}
-	.leminai-cb-actions {
-		width: 100%;
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 6px;
+	#leminai-consent-banner .leminai-cb-actions {
+		width: 100% !important;
+		display: grid !important;
+		grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+		gap: 6px !important;
 	}
-	.leminai-cb-bar .leminai-cb-btn {
-		min-width: 0;
-		width: 100%;
-		min-height: 32px;
-		padding: 6px 4px;
-		font-size: 12px;
+	#leminai-consent-banner .leminai-cb-btn {
+		min-width: 0 !important;
+		width: 100% !important;
+		min-height: 32px !important;
+		padding: 6px 4px !important;
+		font-size: 12px !important;
 	}
 }
 
@@ -605,11 +623,11 @@ html.leminai-modal-open body {
 	.leminai-cm-header {
 		padding: 14px 16px 12px;
 	}
-	.leminai-cm-title {
-		font-size: 17px;
+	#leminai-consent-modal .leminai-cm-title {
+		font-size: 16.5px !important;
 	}
-	.leminai-cm-subtitle {
-		font-size: 12.5px;
+	#leminai-consent-modal .leminai-cm-subtitle {
+		font-size: 12px !important;
 	}
 	.leminai-cm-body {
 		padding: 14px 16px;
