@@ -18,8 +18,8 @@
 	border: none !important;
 	border-top: 1px solid #e2e8f0 !important;
 	border-radius: 0 !important;
-	box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.1) !important;
-	padding: 11px 24px !important;
+	box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08) !important;
+	padding: 7px 20px !important;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
 	color: #0f172a !important;
 	box-sizing: border-box !important;
@@ -33,7 +33,7 @@
 	flex-wrap: wrap !important;
 	align-items: center !important;
 	justify-content: space-between !important;
-	gap: 10px 24px !important;
+	gap: 6px 18px !important;
 }
 
 #leminai-consent-banner .leminai-cb-copy {
@@ -44,15 +44,15 @@
 }
 
 #leminai-consent-banner .leminai-cb-title {
-	margin: 0 0 3px !important;
-	margin-block: 0 3px !important;
+	display: inline !important;
+	margin: 0 !important;
 	padding: 0 !important;
 	height: auto !important;
 	min-height: 0 !important;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
-	font-size: 14.5px !important;
+	font-size: 12.5px !important;
 	font-weight: 700 !important;
-	line-height: 1.25 !important;
+	line-height: 1.35 !important;
 	letter-spacing: normal !important;
 	text-transform: none !important;
 	color: #0f172a !important;
@@ -67,7 +67,7 @@
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif !important;
 	font-size: 12.5px !important;
 	font-weight: 400 !important;
-	line-height: 1.4 !important;
+	line-height: 1.35 !important;
 	letter-spacing: normal !important;
 	color: #334155 !important;
 }
@@ -170,14 +170,14 @@
 	border: 1.5px solid #1863dc !important;
 	color: #ffffff !important;
 	border-radius: 5px !important;
-	padding: 0 14px !important;
-	font-size: 13px !important;
+	padding: 0 12px !important;
+	font-size: 12px !important;
 	font-weight: 600 !important;
 	line-height: 1 !important;
-	min-width: 104px !important;
-	min-height: 36px !important;
-	height: 36px !important;
-	max-height: 36px !important;
+	min-width: 88px !important;
+	min-height: 30px !important;
+	height: 30px !important;
+	max-height: 30px !important;
 	width: auto !important;
 	white-space: nowrap !important;
 }
@@ -589,29 +589,29 @@ html.leminai-modal-open body {
 
 @media (max-width: 720px) {
 	#leminai-consent-banner {
-		padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px)) !important;
+		padding: 7px 10px calc(7px + env(safe-area-inset-bottom, 0px)) !important;
 	}
 	#leminai-consent-banner .leminai-cb-inner {
-		gap: 8px !important;
+		gap: 6px !important;
 	}
 	#leminai-consent-banner .leminai-cb-copy {
 		flex: 1 1 100% !important;
 		min-width: 0 !important;
 	}
 	#leminai-consent-banner .leminai-cb-title {
-		font-size: 14px !important;
-		margin-bottom: 2px !important;
+		font-size: 11.5px !important;
+		line-height: 1.3 !important;
 	}
 	#leminai-consent-banner .leminai-cb-text {
-		font-size: 12px !important;
-		line-height: 1.38 !important;
+		font-size: 11.5px !important;
+		line-height: 1.3 !important;
 	}
 	#leminai-consent-banner .leminai-cb-more-text {
-		font-size: 11.5px !important;
-		line-height: 1.38 !important;
+		font-size: 11px !important;
+		line-height: 1.32 !important;
 	}
 	#leminai-consent-banner .leminai-cb-hindi {
-		font-size: 11px !important;
+		font-size: 10.5px !important;
 		line-height: 1.3 !important;
 	}
 	#leminai-consent-banner .leminai-cb-actions {
@@ -623,11 +623,11 @@ html.leminai-modal-open body {
 	#leminai-consent-banner button.leminai-cb-btn[type="button"] {
 		min-width: 0 !important;
 		width: 100% !important;
-		min-height: 32px !important;
-		height: 32px !important;
-		max-height: 32px !important;
+		min-height: 28px !important;
+		height: 28px !important;
+		max-height: 28px !important;
 		padding: 0 4px !important;
-		font-size: 12px !important;
+		font-size: 11.5px !important;
 	}
 }
 
