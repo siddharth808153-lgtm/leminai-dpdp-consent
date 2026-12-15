@@ -336,11 +336,11 @@ fbq('track', 'PageView');
 	<div class="leminai-cb-inner">
 		<div class="leminai-cb-copy">
 			<div class="leminai-cb-text">
-				<span id="leminai-cb-title" class="leminai-cb-title">We value your privacy</span> &mdash;
+				<span id="leminai-cb-title" class="leminai-cb-title">We value your privacy</span> -
 				We use essential cookies and, with your permission, analytics &amp; ad cookies.
 				<a href="<?php echo esc_url( $cookie_url ); ?>" target="_blank" rel="noopener noreferrer">Cookie Policy</a> &middot;
 				<a href="<?php echo esc_url( $privacy_url ); ?>" target="_blank" rel="noopener noreferrer">Privacy Notice</a> &middot;
-				<button type="button" class="leminai-cb-readmore" data-leminai-action="toggle-read-more" aria-expanded="false" aria-controls="leminai-cb-more">Read more</button>
+				<a href="#leminai-read-more" role="button" class="leminai-cb-readmore" data-leminai-action="toggle-read-more" aria-expanded="false" aria-controls="leminai-cb-more">Read more</a>
 			</div>
 			<div id="leminai-cb-more" class="leminai-cb-more" hidden>
 				<div class="leminai-cb-more-text">

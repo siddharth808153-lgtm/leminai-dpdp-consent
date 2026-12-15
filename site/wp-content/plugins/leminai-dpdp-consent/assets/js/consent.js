@@ -253,6 +253,7 @@
 			} else if (act === 'close-customise') {
 				closeCustomise();
 			} else if (act === 'toggle-read-more') {
+				ev.preventDefault();
 				var moreBox = document.getElementById('leminai-cb-more');
 				if (moreBox) {
 					var isOpen = !moreBox.hidden;

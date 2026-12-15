@@ -78,20 +78,26 @@
 	font-size: inherit !important;
 	font-weight: 600 !important;
 	text-decoration: underline !important;
+	height: auto !important;
+	min-height: 0 !important;
+	max-height: none !important;
+	min-width: 0 !important;
+	width: auto !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	display: inline !important;
+	vertical-align: baseline !important;
 }
 
 #leminai-consent-banner .leminai-cb-readmore {
 	appearance: none !important;
 	background: transparent !important;
 	border: none !important;
-	padding: 0 !important;
-	margin: 0 !important;
 	font-family: inherit !important;
 	line-height: inherit !important;
 	text-transform: none !important;
 	letter-spacing: normal !important;
 	cursor: pointer !important;
-	display: inline !important;
 }
 
 #leminai-consent-banner .leminai-cb-readmore:hover {
