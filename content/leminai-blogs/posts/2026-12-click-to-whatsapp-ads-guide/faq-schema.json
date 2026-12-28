@@ -1,0 +1,86 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between Click-to-WhatsApp ads and standard Facebook or Instagram ads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard ads send traffic to a website landing page or static lead form. Click-to-WhatsApp ads open a direct 1:1 WhatsApp conversation instantly, reducing mobile drop-off and enabling two-way qualification, product catalog browsing, and instant support inside chat."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use Click-to-WhatsApp ads or lead form ads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose CTWA when buyers have questions before committing (such as D2C apparel or skincare, real estate, EdTech, healthcare, and high-ticket B2B/B2C services) and you have fast chat automation. Choose lead form ads only when a simple contact capture is enough and your team follows up exclusively by email or outbound phone call."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need the WhatsApp Business API to run Click-to-WhatsApp ads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No—small businesses can run basic CTWA ads using the free WhatsApp Business App. However, if you want instant AI agents, WhatsApp Flows, a multi-agent shared team inbox, CRM integrations, Ad ID tracking, or Meta CAPI attribution, you need the WhatsApp Business API."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do Click-to-WhatsApp ads work on Instagram?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can place CTWA ads across Instagram Feed, Stories, and Reels as well as Facebook placements—all managed from Meta Ads Manager."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost to run Click-to-WhatsApp ads in India?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You pay Meta ad auction spend (commonly around ₹15–₹60 per conversation started in India depending on niche and creative). Chats started via CTWA qualify for Meta's free entry-point window when you reply within 24 hours. Outside free windows, India WhatsApp API rates (excl. GST) are ₹0.115 per service, utility, or authentication message (after 1,000 free monthly service replies per number) and ₹0.8631 per marketing template."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run WhatsApp ads directly in a separate app (WhatsApp pe ad kaise chalaye)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No separate WhatsApp Ads Manager app exists. You can boost simple ads from the WhatsApp Business App, or—for full targeting, CAPI tracking, and scaling—create Click-to-WhatsApp campaigns directly inside Meta Ads Manager (or a connected WhatsApp Business API platform)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between the 24-hour service window and the CTWA free entry-point window?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 24-hour customer service window (CSW) controls permission to send free-form, non-template replies after any user message; since October 1, 2026, service messages are charged after the first 1,000 free monthly replies per number. The free entry-point (FEP) window controls billing—traditionally 72 hours and extended up to 7 days for qualifying CTWA or Facebook Page CTA chats (provided you send your first reply within 24 hours)—waiving Meta's standard per-message delivery charges while active. After 24 hours without a new customer reply, you still need an approved template to message inside the active FEP window."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I track which Click-to-WhatsApp ads actually generate sales?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Capture the ctwa_clid from the incoming WhatsApp webhook referral object (alongside BSUID for identity continuity), store it in your CRM, and send qualified lead or purchase events back to Meta via Conversions API (CAPI) with action_source set to business_messaging."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I integrate Click-to-WhatsApp ads with my CRM or Shopify store?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Connect your WhatsApp Business API number through a BSP platform like LeminAi, which captures incoming CTWA webhook payloads (ctwa_clid, BSUID, Ad ID) and syncs contacts automatically with your CRM or Shopify store. From there, you can trigger abandoned-cart remarketing, order status updates, shared inbox assignments, and automated CAPI purchase events without manual CSV exports."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What makes a high-converting CTWA welcome message and ad creative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "State clearly what the user gets immediately inside WhatsApp (such as a pricing range, catalog pick, coupon code, or instant slot booking) and pair it with a specific welcome message plus 2-3 tappable ice-breaker prompts. Adding a starting price directly in the creative pre-filters casual browsers so your team spends time on qualified leads."
+      }
+    }
+  ]
+}
