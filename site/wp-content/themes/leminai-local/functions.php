@@ -19,9 +19,11 @@ add_action( 'wp_head', function () {
 		if ( ! empty( $schema ) ) {
 			echo "\n<script type=\"application/ld+json\">\n" . $schema . "\n</script>\n";
 		}
-		$meta_desc = get_post_meta( get_the_ID(), '_yoast_wpseo_metadesc', true );
-		if ( ! empty( $meta_desc ) ) {
-			echo '<meta name="description" content="' . esc_attr( $meta_desc ) . "\" />\n";
+		if ( ! defined( 'WPSEO_VERSION' ) ) {
+			$meta_desc = get_post_meta( get_the_ID(), '_yoast_wpseo_metadesc', true );
+			if ( ! empty( $meta_desc ) ) {
+				echo '<meta name="description" content="' . esc_attr( $meta_desc ) . "\" />\n";
+			}
 		}
 	}
 } );
