@@ -12,6 +12,7 @@ Central repository for researching, drafting, reviewing, and managing blog posts
 | Status | Draft | Target URL Slug | Primary Keyword | Date |
 |---|---|---|---|---|
 | Draft v1 | [Click-to-WhatsApp Ads (CTWA): Complete 2027 Guide to Setup, Costs & Tracking](posts/2026-12-click-to-whatsapp-ads-guide/index.md) | `/click-to-whatsapp-ads-guide/` | `click-to-whatsapp ads` | 2026-12-23 |
+| Published (Local) | [WhatsApp Free Entry Point Window: Message CTWA Leads Free](posts/2026-12-whatsapp-free-entry-point-window/index.md) | `/whatsapp-free-entry-point-window/` | `whatsapp free entry point window` | 2026-12-28 |
 
 ## Research Docs
 

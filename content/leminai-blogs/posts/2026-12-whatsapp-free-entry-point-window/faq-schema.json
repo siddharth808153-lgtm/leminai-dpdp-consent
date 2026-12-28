@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long is the WhatsApp free entry point window?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Meta's WhatsApp free entry point window traditionally lasted 72 hours (3 days), and has been extended up to 7 days for qualifying Click-to-WhatsApp ads and Facebook Page call-to-action conversations—provided you send your first reply within 24 hours of the user's incoming message."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are Click-to-WhatsApp ad messages free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The incoming message from a Click-to-WhatsApp ad is free, and your WhatsApp Business API messages during the active free entry point window (including service replies and approved templates) carry zero Meta per-message delivery charges once you reply within 24 hours. However, your Meta Ads Manager ad auction spend is still billed normally."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I send marketing templates for free on WhatsApp?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, while an active WhatsApp free entry point window is open (triggered by replying within 24 hours to a qualifying Click-to-WhatsApp ad or Facebook Page CTA chat), Meta waives per-message charges across Marketing, Utility, Authentication, and Service messages. Outside an active free entry point window, Marketing templates in India are billed at standard rates (₹0.8631 excl. GST)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How to send WhatsApp messages after 24 hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Once 24 hours pass since the customer's last message, the 24-hour Customer Service Window closes and you cannot send free-form text replies. Instead, send a Meta-approved template message (Marketing or Utility). If your 7-day free entry point window is still active, that approved template is delivered free; if the customer replies, a fresh 24-hour free-form window opens."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How to follow up with CTWA leads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Reply instantly inside Hour 0 using an AI agent and a native WhatsApp Flow to qualify the lead before they drop off. If they stop responding after 24 hours, send a helpful approved follow-up template while the 7-day free entry point window is still open. Once the 7-day window expires, shift lower-urgency follow-ups to RCS Messaging or Web Push before spending on paid WhatsApp marketing templates, and sync ctwa_clid conversions back via Meta CAPI."
+      }
+    }
+  ]
+}

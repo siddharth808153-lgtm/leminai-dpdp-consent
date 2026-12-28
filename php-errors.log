@@ -3,3 +3,287 @@
 [02-Dec-2026 14:24:02 Asia/Kolkata] PHP Parse error:  syntax error, unexpected token "." in Command line code on line 1
 [04-Dec-2026 18:45:38 Asia/Kolkata] PHP Parse error:  syntax error, unexpected token "\" in Command line code on line 1
 [04-Dec-2026 18:45:47 Asia/Kolkata] PHP Parse error:  syntax error, unexpected token "/", expecting ")" in Command line code on line 1
+[28-Dec-2026 12:36:38 UTC] WordPress database error <div style="clear:both">&nbsp;</div>
+<div class="queries" style="clear:both;margin-bottom:2px;border:red dotted thin;">
+<p>MySQL query:</p>
+<p>SELECT NULLIF(COUNT(DISTINCT(query)), 0)
+				FROM wp_rank_math_analytics_gsc
+				WHERE created BETWEEN '2026-11-22 00:00:00' AND '2026-12-25 23:59:59'</p>
+<p>Queries made or created this session were:</p>
+<ol>
+<li>Executing: SELECT `NULLIF` ( COUNT ( DISTINCT ( `query` ) ) , 0 ) AS `NULLIF(COUNT(DISTINCT(query)), 0)` FROM `wp_rank_math_analytics_gsc` WHERE `created` BETWEEN &#039;2026-11-22 00:00:00&#039; AND &#039;2026-12-25 23:59:59&#039; | (no parameters)</li>
+</ol>
+</div>
+<div style="clear:both;margin-bottom:2px;border:red dotted thin;" class="error_message" style="border-bottom:dotted blue thin;">
+SQLSTATE[42S02]: Base table or view not found: 1146 Table 'wp_rank_math_analytics_gsc' doesn't exist
+</div>
+<p>Backtrace:</p>
+<pre>#0 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(8215): WP_MySQL_On_SQLite->new_driver_exception('SQLSTATE[42S02]...', '42S02', Object(PDOException), Array)
+#1 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(8283): WP_MySQL_On_SQLite->new_table_not_found_exception('wp_rank_math_an...', Object(PDOException))
+#2 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(1235): WP_MySQL_On_SQLite->convert_sqlite_exception(Object(PDOException))
+#3 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\sqlite\class-wp-sqlite-db.php(676): WP_MySQL_On_SQLite->query('SELECT NULLIF(C...', 5)
+#4 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\sqlite\class-wp-sqlite-db.php(596): WP_SQLite_DB->_do_query('SELECT NULLIF(C...')
+#5 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wpdb.php(3041): WP_SQLite_DB->query('SELECT NULLIF(C...')
+#6 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\admin\database\class-query-builder.php(370): wpdb->get_var('SELECT NULLIF(C...')
+#7 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\admin\database\class-query-builder.php(182): RankMath\Admin\Database\Query_Builder->run(Array)
+#8 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\helpers\class-db.php(297): RankMath\Admin\Database\Query_Builder->get_var('SELECT NULLIF(C...')
+#9 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\modules\analytics\class-summary.php(383): RankMath\Helpers\DB::get_var('SELECT NULLIF(C...')
+#10 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\modules\analytics\class-summary.php(312): RankMath\Analytics\Summary->get_keywords_summary()
+#11 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\modules\analytics\rest\class-rest.php(270): RankMath\Analytics\Summary->get_analytics_summary()
+#12 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(1293): RankMath\Analytics\Rest->get_dashboard(Object(WP_REST_Request))
+#13 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(1126): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/rankmath/v1/an...', Array, NULL)
+#14 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(441): WP_REST_Server->dispatch(Object(WP_REST_Request))
+#15 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api.php(492): WP_REST_Server->serve_request('/rankmath/v1/an...')
+#16 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp-hook.php(353): rest_api_loaded(Object(WP))
+#17 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp-hook.php(377): WP_Hook->apply_filters('', Array)
+#18 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\plugin.php(571): WP_Hook->do_action(Array)
+#19 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp.php(418): do_action_ref_array('parse_request', Array)
+#20 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp.php(822): WP->parse_request('')
+#21 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\functions.php(1352): WP->main('')
+#22 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-blog-header.php(16): wp()
+#23 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\index.php(17): require('C:\\Users\\siddh\\...')
+#24 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\router.php(28): require('C:\\Users\\siddh\\...')
+#25 {main}</pre>
+ for query SELECT NULLIF(COUNT(DISTINCT(query)), 0)
+				FROM wp_rank_math_analytics_gsc
+				WHERE created BETWEEN '2026-11-22 00:00:00' AND '2026-12-25 23:59:59' made by require('index.php'), require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, RankMath\Analytics\Rest->get_dashboard, RankMath\Analytics\Summary->get_analytics_summary, RankMath\Analytics\Summary->get_keywords_summary, RankMath\Helpers\DB::get_var, RankMath\Admin\Database\Query_Builder->get_var, RankMath\Admin\Database\Query_Builder->run, WP_SQLite_DB->query, WP_SQLite_DB->print_error
+[28-Dec-2026 12:36:38 UTC] WordPress database error <div style="clear:both">&nbsp;</div>
+<div class="queries" style="clear:both;margin-bottom:2px;border:red dotted thin;">
+<p>MySQL query:</p>
+<p>SELECT NULLIF(COUNT(DISTINCT(query)), 0)
+				FROM wp_rank_math_analytics_gsc
+				WHERE created BETWEEN '2026-10-19 00:00:00' AND '2026-11-21 23:59:59'</p>
+<p>Queries made or created this session were:</p>
+<ol>
+<li>Executing: SELECT `NULLIF` ( COUNT ( DISTINCT ( `query` ) ) , 0 ) AS `NULLIF(COUNT(DISTINCT(query)), 0)` FROM `wp_rank_math_analytics_gsc` WHERE `created` BETWEEN &#039;2026-10-19 00:00:00&#039; AND &#039;2026-11-21 23:59:59&#039; | (no parameters)</li>
+</ol>
+</div>
+<div style="clear:both;margin-bottom:2px;border:red dotted thin;" class="error_message" style="border-bottom:dotted blue thin;">
+SQLSTATE[42S02]: Base table or view not found: 1146 Table 'wp_rank_math_analytics_gsc' doesn't exist
+</div>
+<p>Backtrace:</p>
+<pre>#0 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(8215): WP_MySQL_On_SQLite->new_driver_exception('SQLSTATE[42S02]...', '42S02', Object(PDOException), Array)
+#1 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(8283): WP_MySQL_On_SQLite->new_table_not_found_exception('wp_rank_math_an...', Object(PDOException))
+#2 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(1235): WP_MySQL_On_SQLite->convert_sqlite_exception(Object(PDOException))
+#3 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\sqlite\class-wp-sqlite-db.php(676): WP_MySQL_On_SQLite->query('SELECT NULLIF(C...', 5)
+#4 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\sqlite\class-wp-sqlite-db.php(596): WP_SQLite_DB->_do_query('SELECT NULLIF(C...')
+#5 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wpdb.php(3041): WP_SQLite_DB->query('SELECT NULLIF(C...')
+#6 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\admin\database\class-query-builder.php(370): wpdb->get_var('SELECT NULLIF(C...')
+#7 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\admin\database\class-query-builder.php(182): RankMath\Admin\Database\Query_Builder->run(Array)
+#8 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\helpers\class-db.php(297): RankMath\Admin\Database\Query_Builder->get_var('SELECT NULLIF(C...')
+#9 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\modules\analytics\class-summary.php(393): RankMath\Helpers\DB::get_var('SELECT NULLIF(C...')
+#10 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\modules\analytics\class-summary.php(312): RankMath\Analytics\Summary->get_keywords_summary()
+#11 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\modules\analytics\rest\class-rest.php(270): RankMath\Analytics\Summary->get_analytics_summary()
+#12 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(1293): RankMath\Analytics\Rest->get_dashboard(Object(WP_REST_Request))
+#13 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(1126): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/rankmath/v1/an...', Array, NULL)
+#14 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(441): WP_REST_Server->dispatch(Object(WP_REST_Request))
+#15 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api.php(492): WP_REST_Server->serve_request('/rankmath/v1/an...')
+#16 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp-hook.php(353): rest_api_loaded(Object(WP))
+#17 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp-hook.php(377): WP_Hook->apply_filters('', Array)
+#18 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\plugin.php(571): WP_Hook->do_action(Array)
+#19 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp.php(418): do_action_ref_array('parse_request', Array)
+#20 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp.php(822): WP->parse_request('')
+#21 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\functions.php(1352): WP->main('')
+#22 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-blog-header.php(16): wp()
+#23 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\index.php(17): require('C:\\Users\\siddh\\...')
+#24 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\router.php(28): require('C:\\Users\\siddh\\...')
+#25 {main}</pre>
+ for query SELECT NULLIF(COUNT(DISTINCT(query)), 0)
+				FROM wp_rank_math_analytics_gsc
+				WHERE created BETWEEN '2026-10-19 00:00:00' AND '2026-11-21 23:59:59' made by require('index.php'), require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, RankMath\Analytics\Rest->get_dashboard, RankMath\Analytics\Summary->get_analytics_summary, RankMath\Analytics\Summary->get_keywords_summary, RankMath\Helpers\DB::get_var, RankMath\Admin\Database\Query_Builder->get_var, RankMath\Admin\Database\Query_Builder->run, WP_SQLite_DB->query, WP_SQLite_DB->print_error
+[28-Dec-2026 12:36:38 UTC] WordPress database error <div style="clear:both">&nbsp;</div>
+<div class="queries" style="clear:both;margin-bottom:2px;border:red dotted thin;">
+<p>MySQL query:</p>
+<p>SELECT DATE_FORMAT( created, '%Y-%m-%d') as date, SUM(clicks) as clicks, SUM(impressions) as impressions, AVG(position) as position, AVG(ctr) as ctr, CASE WHEN created BETWEEN '2026-11-25 00:00:00' AND '2026-11-30 23:59:59' THEN 'range1' WHEN created BETWEEN '2026-12-01 00:00:00' AND '2026-12-06 23:59:59' THEN 'range2' WHEN created BETWEEN '2026-12-07 00:00:00' AND '2026-12-12 23:59:59' THEN 'range3' WHEN created BETWEEN '2026-12-13 00:00:00' AND '2026-12-18 23:59:59' THEN 'range4' WHEN created BETWEEN '2026-12-19 00:00:00' AND '2026-12-25 23:59:59' THEN 'range5' ELSE 'none' END AS 'range_group'
+			FROM wp_rank_math_analytics_gsc
+			WHERE created BETWEEN '2026-11-22 00:00:00' AND '2026-12-25 23:59:59'
+			GROUP BY range_group</p>
+<p>Queries made or created this session were:</p>
+<ol>
+<li>Executing: SELECT STRFTIME(&#039;%Y-%m-%d&#039;, `created`) as `date` , SUM ( `clicks` ) as `clicks` , SUM ( `impressions` ) as `impressions` , AVG ( `position` ) as `position` , AVG ( `ctr` ) as `ctr` , CASE WHEN `created` BETWEEN &#039;2026-11-25 00:00:00&#039; AND &#039;2026-11-30 23:59:59&#039; THEN &#039;range1&#039; WHEN `created` BETWEEN &#039;2026-12-01 00:00:00&#039; AND &#039;2026-12-06 23:59:59&#039; THEN &#039;range2&#039; WHEN `created` BETWEEN &#039;2026-12-07 00:00:00&#039; AND &#039;2026-12-12 23:59:59&#039; THEN &#039;range3&#039; WHEN `created` BETWEEN &#039;2026-12-13 00:00:00&#039; AND &#039;2026-12-18 23:59:59&#039; THEN &#039;range4&#039; WHEN `created` BETWEEN &#039;2026-12-19 00:00:00&#039; AND &#039;2026-12-25 23:59:59&#039; THEN &#039;range5&#039; ELSE &#039;none&#039; END AS &#039;range_group&#039; FROM `wp_rank_math_analytics_gsc` WHERE `created` BETWEEN &#039;2026-11-22 00:00:00&#039; AND &#039;2026-12-25 23:59:59&#039; GROUP BY `range_group` | (no parameters)</li>
+</ol>
+</div>
+<div style="clear:both;margin-bottom:2px;border:red dotted thin;" class="error_message" style="border-bottom:dotted blue thin;">
+SQLSTATE[42S02]: Base table or view not found: 1146 Table 'wp_rank_math_analytics_gsc' doesn't exist
+</div>
+<p>Backtrace:</p>
+<pre>#0 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(8215): WP_MySQL_On_SQLite->new_driver_exception('SQLSTATE[42S02]...', '42S02', Object(PDOException), Array)
+#1 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(8283): WP_MySQL_On_SQLite->new_table_not_found_exception('wp_rank_math_an...', Object(PDOException))
+#2 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(1235): WP_MySQL_On_SQLite->convert_sqlite_exception(Object(PDOException))
+#3 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\sqlite\class-wp-sqlite-db.php(676): WP_MySQL_On_SQLite->query('SELECT DATE_FOR...', 5)
+#4 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\sqlite\class-wp-sqlite-db.php(596): WP_SQLite_DB->_do_query('SELECT DATE_FOR...')
+#5 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wpdb.php(3213): WP_SQLite_DB->query('SELECT DATE_FOR...')
+#6 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\admin\database\class-query-builder.php(373): wpdb->get_results('SELECT DATE_FOR...', 'OBJECT')
+#7 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\admin\database\class-query-builder.php(333): RankMath\Admin\Database\Query_Builder->run(Array)
+#8 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\helpers\class-db.php(307): RankMath\Admin\Database\Query_Builder->get_results('SELECT DATE_FOR...', 'OBJECT')
+#9 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\modules\analytics\class-summary.php(436): RankMath\Helpers\DB::get_results('SELECT DATE_FOR...')
+#10 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\modules\analytics\class-summary.php(313): RankMath\Analytics\Summary->get_analytics_summary_graph()
+#11 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\modules\analytics\rest\class-rest.php(270): RankMath\Analytics\Summary->get_analytics_summary()
+#12 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(1293): RankMath\Analytics\Rest->get_dashboard(Object(WP_REST_Request))
+#13 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(1126): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/rankmath/v1/an...', Array, NULL)
+#14 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(441): WP_REST_Server->dispatch(Object(WP_REST_Request))
+#15 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api.php(492): WP_REST_Server->serve_request('/rankmath/v1/an...')
+#16 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp-hook.php(353): rest_api_loaded(Object(WP))
+#17 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp-hook.php(377): WP_Hook->apply_filters('', Array)
+#18 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\plugin.php(571): WP_Hook->do_action(Array)
+#19 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp.php(418): do_action_ref_array('parse_request', Array)
+#20 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp.php(822): WP->parse_request('')
+#21 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\functions.php(1352): WP->main('')
+#22 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-blog-header.php(16): wp()
+#23 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\index.php(17): require('C:\\Users\\siddh\\...')
+#24 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\router.php(28): require('C:\\Users\\siddh\\...')
+#25 {main}</pre>
+ for query SELECT DATE_FORMAT( created, '%Y-%m-%d') as date, SUM(clicks) as clicks, SUM(impressions) as impressions, AVG(position) as position, AVG(ctr) as ctr, CASE WHEN created BETWEEN '2026-11-25 00:00:00' AND '2026-11-30 23:59:59' THEN 'range1' WHEN created BETWEEN '2026-12-01 00:00:00' AND '2026-12-06 23:59:59' THEN 'range2' WHEN created BETWEEN '2026-12-07 00:00:00' AND '2026-12-12 23:59:59' THEN 'range3' WHEN created BETWEEN '2026-12-13 00:00:00' AND '2026-12-18 23:59:59' THEN 'range4' WHEN created BETWEEN '2026-12-19 00:00:00' AND '2026-12-25 23:59:59' THEN 'range5' ELSE 'none' END AS 'range_group'
+			FROM wp_rank_math_analytics_gsc
+			WHERE created BETWEEN '2026-11-22 00:00:00' AND '2026-12-25 23:59:59'
+			GROUP BY range_group made by require('index.php'), require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, RankMath\Analytics\Rest->get_dashboard, RankMath\Analytics\Summary->get_analytics_summary, RankMath\Analytics\Summary->get_analytics_summary_graph, RankMath\Helpers\DB::get_results, RankMath\Admin\Database\Query_Builder->get_results, RankMath\Admin\Database\Query_Builder->run, WP_SQLite_DB->query, WP_SQLite_DB->print_error
+[28-Dec-2026 12:36:38 UTC] WordPress database error <div style="clear:both">&nbsp;</div>
+<div class="queries" style="clear:both;margin-bottom:2px;border:red dotted thin;">
+<p>MySQL query:</p>
+<p>SELECT t.range_group, MAX(CONCAT(t.range_group, ':', t.date, ':', t.keywords )) as mixed FROM
+				(SELECT COUNT(DISTINCT(query)) as keywords, Date(created) as date, CASE WHEN created BETWEEN '2026-11-25 00:00:00' AND '2026-11-30 23:59:59' THEN 'range1' WHEN created BETWEEN '2026-12-01 00:00:00' AND '2026-12-06 23:59:59' THEN 'range2' WHEN created BETWEEN '2026-12-07 00:00:00' AND '2026-12-12 23:59:59' THEN 'range3' WHEN created BETWEEN '2026-12-13 00:00:00' AND '2026-12-18 23:59:59' THEN 'range4' WHEN created BETWEEN '2026-12-19 00:00:00' AND '2026-12-25 23:59:59' THEN 'range5' ELSE 'none' END AS 'range_group'
+				FROM wp_rank_math_analytics_gsc
+				WHERE created BETWEEN '2026-11-22 00:00:00' AND '2026-12-25 23:59:59'
+				GROUP BY range_group, Date(created)) AS t
+			GROUP BY t.range_group</p>
+<p>Queries made or created this session were:</p>
+<ol>
+<li>Executing: SELECT `t`.`range_group` , MAX ( (`t`.`range_group` || &#039;:&#039; || `t`.`date` || &#039;:&#039; || `t`.`keywords`) ) as `mixed` FROM ( SELECT COUNT ( DISTINCT ( `query` ) ) as `keywords` , `Date` ( `created` ) as `date` , CASE WHEN `created` BETWEEN &#039;2026-11-25 00:00:00&#039; AND &#039;2026-11-30 23:59:59&#039; THEN &#039;range1&#039; WHEN `created` BETWEEN &#039;2026-12-01 00:00:00&#039; AND &#039;2026-12-06 23:59:59&#039; THEN &#039;range2&#039; WHEN `created` BETWEEN &#039;2026-12-07 00:00:00&#039; AND &#039;2026-12-12 23:59:59&#039; THEN &#039;range3&#039; WHEN `created` BETWEEN &#039;2026-12-13 00:00:00&#039; AND &#039;2026-12-18 23:59:59&#039; THEN &#039;range4&#039; WHEN `created` BETWEEN &#039;2026-12-19 00:00:00&#039; AND &#039;2026-12-25 23:59:59&#039; THEN &#039;range5&#039; ELSE &#039;none&#039; END AS &#039;range_group&#039; FROM `wp_rank_math_analytics_gsc` WHERE `created` BETWEEN &#039;2026-11-22 00:00:00&#039; AND &#039;2026-12-25 23:59:59&#039; GROUP BY `range_group`, `Date` ( `created` ) ) AS `t` GROUP BY `t`.`range_group` | (no parameters)</li>
+</ol>
+</div>
+<div style="clear:both;margin-bottom:2px;border:red dotted thin;" class="error_message" style="border-bottom:dotted blue thin;">
+SQLSTATE[42S02]: Base table or view not found: 1146 Table 'wp_rank_math_analytics_gsc' doesn't exist
+</div>
+<p>Backtrace:</p>
+<pre>#0 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(8215): WP_MySQL_On_SQLite->new_driver_exception('SQLSTATE[42S02]...', '42S02', Object(PDOException), Array)
+#1 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(8283): WP_MySQL_On_SQLite->new_table_not_found_exception('wp_rank_math_an...', Object(PDOException))
+#2 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(1235): WP_MySQL_On_SQLite->convert_sqlite_exception(Object(PDOException))
+#3 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\sqlite\class-wp-sqlite-db.php(676): WP_MySQL_On_SQLite->query('SELECT t.range_...', 5)
+#4 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\sqlite\class-wp-sqlite-db.php(596): WP_SQLite_DB->_do_query('SELECT t.range_...')
+#5 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wpdb.php(3213): WP_SQLite_DB->query('SELECT t.range_...')
+#6 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\admin\database\class-query-builder.php(373): wpdb->get_results('SELECT t.range_...', 'OBJECT')
+#7 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\admin\database\class-query-builder.php(333): RankMath\Admin\Database\Query_Builder->run(Array)
+#8 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\helpers\class-db.php(307): RankMath\Admin\Database\Query_Builder->get_results('SELECT t.range_...', 'OBJECT')
+#9 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\modules\analytics\class-summary.php(452): RankMath\Helpers\DB::get_results('SELECT t.range_...')
+#10 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\modules\analytics\class-summary.php(313): RankMath\Analytics\Summary->get_analytics_summary_graph()
+#11 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\modules\analytics\rest\class-rest.php(270): RankMath\Analytics\Summary->get_analytics_summary()
+#12 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(1293): RankMath\Analytics\Rest->get_dashboard(Object(WP_REST_Request))
+#13 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(1126): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/rankmath/v1/an...', Array, NULL)
+#14 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(441): WP_REST_Server->dispatch(Object(WP_REST_Request))
+#15 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api.php(492): WP_REST_Server->serve_request('/rankmath/v1/an...')
+#16 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp-hook.php(353): rest_api_loaded(Object(WP))
+#17 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp-hook.php(377): WP_Hook->apply_filters('', Array)
+#18 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\plugin.php(571): WP_Hook->do_action(Array)
+#19 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp.php(418): do_action_ref_array('parse_request', Array)
+#20 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp.php(822): WP->parse_request('')
+#21 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\functions.php(1352): WP->main('')
+#22 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-blog-header.php(16): wp()
+#23 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\index.php(17): require('C:\\Users\\siddh\\...')
+#24 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\router.php(28): require('C:\\Users\\siddh\\...')
+#25 {main}</pre>
+ for query SELECT t.range_group, MAX(CONCAT(t.range_group, ':', t.date, ':', t.keywords )) as mixed FROM
+				(SELECT COUNT(DISTINCT(query)) as keywords, Date(created) as date, CASE WHEN created BETWEEN '2026-11-25 00:00:00' AND '2026-11-30 23:59:59' THEN 'range1' WHEN created BETWEEN '2026-12-01 00:00:00' AND '2026-12-06 23:59:59' THEN 'range2' WHEN created BETWEEN '2026-12-07 00:00:00' AND '2026-12-12 23:59:59' THEN 'range3' WHEN created BETWEEN '2026-12-13 00:00:00' AND '2026-12-18 23:59:59' THEN 'range4' WHEN created BETWEEN '2026-12-19 00:00:00' AND '2026-12-25 23:59:59' THEN 'range5' ELSE 'none' END AS 'range_group'
+				FROM wp_rank_math_analytics_gsc
+				WHERE created BETWEEN '2026-11-22 00:00:00' AND '2026-12-25 23:59:59'
+				GROUP BY range_group, Date(created)) AS t
+			GROUP BY t.range_group made by require('index.php'), require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, RankMath\Analytics\Rest->get_dashboard, RankMath\Analytics\Summary->get_analytics_summary, RankMath\Analytics\Summary->get_analytics_summary_graph, RankMath\Helpers\DB::get_results, RankMath\Admin\Database\Query_Builder->get_results, RankMath\Admin\Database\Query_Builder->run, WP_SQLite_DB->query, WP_SQLite_DB->print_error
+[28-Dec-2026 12:36:38 UTC] WordPress database error <div style="clear:both">&nbsp;</div>
+<div class="queries" style="clear:both;margin-bottom:2px;border:red dotted thin;">
+<p>MySQL query:</p>
+<p>SELECT COUNT(object_id) AS count,
+				CASE
+					WHEN seo_score BETWEEN 81 AND 100 THEN 'good'
+					WHEN seo_score BETWEEN 51 AND 80 THEN 'ok'
+					WHEN seo_score BETWEEN 1 AND 50 THEN 'bad'
+					WHEN seo_score = 0 THEN 'noData'
+					ELSE 'none'
+				END AS type
+			FROM wp_rank_math_analytics_objects
+			WHERE is_indexable = 1
+			
+			GROUP BY type</p>
+<p>Queries made or created this session were:</p>
+<ol>
+<li>Executing: SELECT COUNT ( `object_id` ) AS `count` , CASE WHEN `seo_score` BETWEEN 81 AND 100 THEN &#039;good&#039; WHEN `seo_score` BETWEEN 51 AND 80 THEN &#039;ok&#039; WHEN `seo_score` BETWEEN 1 AND 50 THEN &#039;bad&#039; WHEN `seo_score` = 0 THEN &#039;noData&#039; ELSE &#039;none&#039; END AS `type` FROM `wp_rank_math_analytics_objects` WHERE `is_indexable` = 1 GROUP BY `type` | (no parameters)</li>
+</ol>
+</div>
+<div style="clear:both;margin-bottom:2px;border:red dotted thin;" class="error_message" style="border-bottom:dotted blue thin;">
+SQLSTATE[42S02]: Base table or view not found: 1146 Table 'wp_rank_math_analytics_objects' doesn't exist
+</div>
+<p>Backtrace:</p>
+<pre>#0 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(8215): WP_MySQL_On_SQLite->new_driver_exception('SQLSTATE[42S02]...', '42S02', Object(PDOException), Array)
+#1 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(8283): WP_MySQL_On_SQLite->new_table_not_found_exception('wp_rank_math_an...', Object(PDOException))
+#2 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(1235): WP_MySQL_On_SQLite->convert_sqlite_exception(Object(PDOException))
+#3 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\sqlite\class-wp-sqlite-db.php(676): WP_MySQL_On_SQLite->query('SELECT COUNT(ob...', 5)
+#4 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\sqlite\class-wp-sqlite-db.php(596): WP_SQLite_DB->_do_query('SELECT COUNT(ob...')
+#5 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wpdb.php(3213): WP_SQLite_DB->query('SELECT COUNT(ob...')
+#6 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\admin\database\class-query-builder.php(373): wpdb->get_results('SELECT COUNT(ob...', 'OBJECT')
+#7 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\admin\database\class-query-builder.php(333): RankMath\Admin\Database\Query_Builder->run(Array)
+#8 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\helpers\class-db.php(307): RankMath\Admin\Database\Query_Builder->get_results('SELECT COUNT(ob...', 'OBJECT')
+#9 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\modules\analytics\class-summary.php(192): RankMath\Helpers\DB::get_results('SELECT COUNT(ob...')
+#10 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\modules\analytics\rest\class-rest.php(271): RankMath\Analytics\Summary->get_optimization_summary()
+#11 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(1293): RankMath\Analytics\Rest->get_dashboard(Object(WP_REST_Request))
+#12 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(1126): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/rankmath/v1/an...', Array, NULL)
+#13 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(441): WP_REST_Server->dispatch(Object(WP_REST_Request))
+#14 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api.php(492): WP_REST_Server->serve_request('/rankmath/v1/an...')
+#15 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp-hook.php(353): rest_api_loaded(Object(WP))
+#16 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp-hook.php(377): WP_Hook->apply_filters('', Array)
+#17 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\plugin.php(571): WP_Hook->do_action(Array)
+#18 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp.php(418): do_action_ref_array('parse_request', Array)
+#19 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp.php(822): WP->parse_request('')
+#20 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\functions.php(1352): WP->main('')
+#21 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-blog-header.php(16): wp()
+#22 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\index.php(17): require('C:\\Users\\siddh\\...')
+#23 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\router.php(28): require('C:\\Users\\siddh\\...')
+#24 {main}</pre>
+ for query SELECT COUNT(object_id) AS count,
+				CASE
+					WHEN seo_score BETWEEN 81 AND 100 THEN 'good'
+					WHEN seo_score BETWEEN 51 AND 80 THEN 'ok'
+					WHEN seo_score BETWEEN 1 AND 50 THEN 'bad'
+					WHEN seo_score = 0 THEN 'noData'
+					ELSE 'none'
+				END AS type
+			FROM wp_rank_math_analytics_objects
+			WHERE is_indexable = 1
+			
+			GROUP BY type made by require('index.php'), require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, RankMath\Analytics\Rest->get_dashboard, RankMath\Analytics\Summary->get_optimization_summary, RankMath\Helpers\DB::get_results, RankMath\Admin\Database\Query_Builder->get_results, RankMath\Admin\Database\Query_Builder->run, WP_SQLite_DB->query, WP_SQLite_DB->print_error
+[28-Dec-2026 12:36:38 UTC] WordPress database error <div style="clear:both">&nbsp;</div>
+<div class="queries" style="clear:both;margin-bottom:2px;border:red dotted thin;">
+<p>MySQL query:</p>
+<p>SELECT COUNT(object_id) AS total, SUM(seo_score) AS score FROM wp_rank_math_analytics_objects WHERE is_indexable = 1</p>
+<p>Queries made or created this session were:</p>
+<ol>
+<li>Executing: SELECT COUNT ( `object_id` ) AS `total` , SUM ( `seo_score` ) AS `score` FROM `wp_rank_math_analytics_objects` WHERE `is_indexable` = 1 | (no parameters)</li>
+</ol>
+</div>
+<div style="clear:both;margin-bottom:2px;border:red dotted thin;" class="error_message" style="border-bottom:dotted blue thin;">
+SQLSTATE[42S02]: Base table or view not found: 1146 Table 'wp_rank_math_analytics_objects' doesn't exist
+</div>
+<p>Backtrace:</p>
+<pre>#0 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(8215): WP_MySQL_On_SQLite->new_driver_exception('SQLSTATE[42S02]...', '42S02', Object(PDOException), Array)
+#1 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(8283): WP_MySQL_On_SQLite->new_table_not_found_exception('wp_rank_math_an...', Object(PDOException))
+#2 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\database\sqlite\class-wp-mysql-on-sqlite.php(1235): WP_MySQL_On_SQLite->convert_sqlite_exception(Object(PDOException))
+#3 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\sqlite\class-wp-sqlite-db.php(676): WP_MySQL_On_SQLite->query('SELECT COUNT(ob...', 5)
+#4 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\sqlite-database-integration\wp-includes\sqlite\class-wp-sqlite-db.php(596): WP_SQLite_DB->_do_query('SELECT COUNT(ob...')
+#5 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wpdb.php(3101): WP_SQLite_DB->query('SELECT COUNT(ob...')
+#6 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\admin\database\class-query-builder.php(361): wpdb->get_row('SELECT COUNT(ob...', 'OBJECT', 0)
+#7 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\admin\database\class-query-builder.php(316): RankMath\Admin\Database\Query_Builder->run(Array)
+#8 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\admin\database\class-query-builder.php(93): RankMath\Admin\Database\Query_Builder->get_row('SELECT COUNT(ob...', 'OBJECT')
+#9 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\modules\analytics\class-summary.php(224): RankMath\Admin\Database\Query_Builder->one()
+#10 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-content\plugins\seo-by-rank-math\includes\modules\analytics\rest\class-rest.php(271): RankMath\Analytics\Summary->get_optimization_summary()
+#11 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(1293): RankMath\Analytics\Rest->get_dashboard(Object(WP_REST_Request))
+#12 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(1126): WP_REST_Server->respond_to_request(Object(WP_REST_Request), '/rankmath/v1/an...', Array, NULL)
+#13 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api\class-wp-rest-server.php(441): WP_REST_Server->dispatch(Object(WP_REST_Request))
+#14 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\rest-api.php(492): WP_REST_Server->serve_request('/rankmath/v1/an...')
+#15 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp-hook.php(353): rest_api_loaded(Object(WP))
+#16 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp-hook.php(377): WP_Hook->apply_filters('', Array)
+#17 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\plugin.php(571): WP_Hook->do_action(Array)
+#18 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp.php(418): do_action_ref_array('parse_request', Array)
+#19 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\class-wp.php(822): WP->parse_request('')
+#20 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-includes\functions.php(1352): WP->main('')
+#21 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\wp-blog-header.php(16): wp()
+#22 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\site\index.php(17): require('C:\\Users\\siddh\\...')
+#23 C:\Users\siddh\.gemini\antigravity\scratch\leminai-wp-local\router.php(28): require('C:\\Users\\siddh\\...')
+#24 {main}</pre>
+ for query SELECT COUNT(object_id) AS total, SUM(seo_score) AS score FROM wp_rank_math_analytics_objects WHERE is_indexable = 1 made by require('index.php'), require('wp-blog-header.php'), wp, WP->main, WP->parse_request, do_action_ref_array('parse_request'), WP_Hook->do_action, WP_Hook->apply_filters, rest_api_loaded, WP_REST_Server->serve_request, WP_REST_Server->dispatch, WP_REST_Server->respond_to_request, RankMath\Analytics\Rest->get_dashboard, RankMath\Analytics\Summary->get_optimization_summary, RankMath\Admin\Database\Query_Builder->one, RankMath\Admin\Database\Query_Builder->get_row, RankMath\Admin\Database\Query_Builder->run, WP_SQLite_DB->query, WP_SQLite_DB->print_error
