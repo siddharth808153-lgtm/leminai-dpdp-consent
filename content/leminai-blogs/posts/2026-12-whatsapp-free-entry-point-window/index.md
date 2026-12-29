@@ -165,7 +165,7 @@ First, reply in seconds with AI and a **WhatsApp Flow** during Hour 0. Next, sen
 
 Cheap clicks don't help if replies arrive late. Worse, unlogged leads and paid templates quickly eat your margins.
 
-With **LeminAi**, you get the official **WhatsApp Business API**, instant **AI agents**, and native **WhatsApp Flows**. You also get built-in **Meta CAPI (`ctwa_clid`) tracking**, plus **RCS Messaging** and **Web Push** fallback in one place.
+With **LeminAi**, you get the official **WhatsApp Business API**, instant **AI agents**, and native **WhatsApp Flows**. You also get built-in **Meta CAPI (`ctwa_clid`) tracking**, plus **RCS Messaging** and **Web Push** in one place.
 
 **[Explore LeminAi →](https://leminai.com/)**
 
